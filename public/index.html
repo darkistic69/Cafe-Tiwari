@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05080c" />
+  <meta name="description" content="NOVA // KITCHEN — ten items, one rupee each. Cards and UPI accepted." />
+  <title>NOVA // KITCHEN — ₹1 menu</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Boot / loading screen -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <div class="loader__mark">NOVA<span>//</span>KITCHEN</div>
+      <div class="loader__sub">INITIALISING DELIVERY GRID</div>
+      <div class="loader__bar"><i></i></div>
+      <div class="loader__log">
+        <div>&gt; establishing secure channel<span class="dot">..</span> <b>OK</b></div>
+        <div>&gt; synchronising menu<span class="dot">..</span> <b>OK</b></div>
+        <div>&gt; calibrating flavour matrix<span class="dot">..</span> <b>OK</b></div>
+        <div>&gt; handshake complete</div>
+      </div>
+      <div class="loader__pct"><span id="loaderPct">00</span>%</div>
+    </div>
+  </div>
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Nova Kitchen home">
+      <span class="brand__glyph" aria-hidden="true"></span>
+      <span class="brand__name" id="brandName">NOVA // KITCHEN</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#menu">MENU</a>
+      <a href="#offer">OFFER</a>
+      <a href="#flow">HOW IT WORKS</a>
+    </nav>
+    <button class="cart-button" id="cartButton" type="button" aria-label="Open cart">
+      <span class="cart-button__icon" aria-hidden="true">[ ]</span>
+      <span>CART</span>
+      <span class="cart-button__count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="kicker"><span class="pulse"></span> SYSTEM ONLINE <span class="sep">//</span> DELIVERY GRID ACTIVE</p>
+        <h1 class="hero__title">
+          <span class="hero__line">TEN DISHES.</span>
+          <span class="hero__line hero__line--accent">ONE RUPEE.</span>
+          <span class="hero__line">ZERO NOISE.</span>
+        </h1>
+        <p class="hero__desc" id="heroDesc">
+          A stripped-back kitchen built for the next orbit. Pick your fuel, set your drop point,
+          pay by card or UPI. Everything arrives on schedule.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#menu">OPEN THE MENU <span aria-hidden="true">→</span></a>
+          <a class="button button--ghost" href="#offer">VIEW THE OFFER</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>MENU</dt><dd>10 ITEMS</dd></div>
+          <div><dt>PRICE</dt><dd>₹1 EACH</dd></div>
+          <div><dt>PAY</dt><dd>CARD / UPI</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="orbit orbit--1"></div>
+        <div class="orbit orbit--2"></div>
+        <div class="orbit orbit--3"></div>
+        <div class="core"><span>₹1</span></div>
+        <div class="node node--a"></div>
+        <div class="node node--b"></div>
+        <div class="node node--c"></div>
+        <div class="crosshair crosshair--x"></div>
+        <div class="crosshair crosshair--y"></div>
+        <div class="visual-caption">FUEL CELL // 01—10</div>
+      </div>
+    </section>
+
+    <!-- Offer -->
+    <section class="offer" id="offer">
+      <div class="offer__label">PROMO PROTOCOL <span>// 001</span></div>
+      <div class="offer__body">
+        <div class="offer__equation">
+          <span class="offer__num">5</span>
+          <span class="offer__op">ITEMS</span>
+          <span class="offer__arrow">→</span>
+          <span class="offer__num offer__num--accent">1</span>
+          <span class="offer__op">FREE DRINK</span>
+        </div>
+        <p class="offer__note">
+          For every five paid items in one order, a drink is added at zero cost.
+          Choose your flavour at checkout. No codes. No fine print.
+        </p>
+      </div>
+      <div class="offer__ticks" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><b>+</b><i class="is-free"></i>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu-section" id="menu">
+      <div class="section-head">
+        <div>
+          <p class="kicker">// SECTION 02</p>
+          <h2>THE MENU</h2>
+        </div>
+        <p class="section-head__aside">SELECT ITEMS → SET DELIVERY → PAY<br />ALL ITEMS ₹1 · CARD + UPI ONLY</p>
+      </div>
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Flow -->
+    <section class="flow" id="flow">
+      <div class="section-head">
+        <div>
+          <p class="kicker">// SECTION 03</p>
+          <h2>HOW IT WORKS</h2>
+        </div>
+      </div>
+      <ol class="flow__steps">
+        <li><span>01</span><h3>SELECT</h3><p>Add anything from the ten-item menu. Each item is exactly ₹1.</p></li>
+        <li><span>02</span><h3>DETAILS</h3><p>Give us your address, phone and preferred delivery slot before paying.</p></li>
+        <li><span>03</span><h3>PAY</h3><p>Card or UPI only. Our gateway and your bank handle the rest securely.</p></li>
+        <li><span>04</span><h3>RECEIVE</h3><p>You get a confirmation. We get a full order alert with all your details.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div id="footerBrand">NOVA // KITCHEN</div>
+    <p id="footerAddress">Sector 0, Orbital District, Earth</p>
+    <p><a href="tel:0000000000" id="footerPhone">+91 00000 00000</a></p>
+    <div class="site-footer__links">
+      <button type="button" class="link-button" id="opsLink">OPS CONSOLE</button>
+      <span>//</span>
+      <a href="#top">BACK TO TOP</a>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Your cart" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <p class="kicker">// YOUR SELECTION</p>
+        <h2>CART</h2>
+      </div>
+      <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot">
+      <div class="summary" id="cartSummary"></div>
+      <button class="button button--primary button--wide" id="checkoutButton" type="button" disabled>
+        CONTINUE TO DELIVERY <span aria-hidden="true">→</span>
+      </button>
+      <p class="fine-print">Payment is processed by Razorpay. We never store card details.</p>
+    </div>
+  </aside>
+
+  <!-- Checkout overlay -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal__head">
+        <div>
+          <p class="kicker" id="checkoutStepLabel">// STEP 01 OF 02</p>
+          <h2 id="checkoutTitle">DELIVERY DETAILS</h2>
+        </div>
+        <button class="icon-button" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+      </div>
+
+      <div id="checkoutStepOne">
+        <form id="deliveryForm" novalidate>
+          <div class="field-grid">
+            <label class="field field--full">FULL NAME
+              <input name="name" autocomplete="name" maxlength="80" required placeholder="Aarav Sharma" />
+            </label>
+            <label class="field">MOBILE NUMBER
+              <input name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="9876543210" />
+            </label>
+            <label class="field">EMAIL
+              <input name="email" type="email" autocomplete="email" maxlength="120" required placeholder="aarav@example.com" />
+            </label>
+            <label class="field field--full">ADDRESS LINE 1
+              <input name="addressLine1" autocomplete="address-line1" maxlength="160" required placeholder="Flat / house no., street" />
+            </label>
+            <label class="field field--full">ADDRESS LINE 2 <span class="optional">OPTIONAL</span>
+              <input name="addressLine2" autocomplete="address-line2" maxlength="160" placeholder="Area, building, floor" />
+            </label>
+            <label class="field">CITY
+              <input name="city" autocomplete="address-level2" maxlength="80" required placeholder="Bengaluru" />
+            </label>
+            <label class="field">PIN CODE
+              <input name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" required placeholder="560001" />
+            </label>
+            <label class="field field--full">LANDMARK <span class="optional">OPTIONAL</span>
+              <input name="landmark" maxlength="120" placeholder="Near the metro gate" />
+            </label>
+            <label class="field">DELIVERY DATE
+              <input name="deliveryDate" type="date" required />
+            </label>
+            <label class="field">TIME SLOT
+              <select name="deliverySlot" id="slotSelect" required></select>
+            </label>
+            <label class="field field--full">DELIVERY INSTRUCTIONS <span class="optional">OPTIONAL</span>
+              <textarea name="instructions" rows="2" maxlength="500" placeholder="Ring the bell, leave at the door..."></textarea>
+            </label>
+            <label class="field field--full" id="drinkField" hidden>FREE DRINK FLAVOUR
+              <select name="freeDrinkFlavor" id="drinkSelect"></select>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="button button--primary button--wide" type="submit">
+            CONTINUE TO PAYMENT <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutStepTwo" hidden>
+        <div class="pay-summary" id="paySummary"></div>
+        <button class="button button--primary button--wide" id="payButton" type="button">
+          PAY <span id="payAmount">₹1</span> <span aria-hidden="true">→</span>
+        </button>
+        <p class="fine-print" id="payFinePrint">Cards and UPI only. Do not close this window during payment.</p>
+      </div>
+
+      <div id="checkoutSuccess" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h3>ORDER CONFIRMED</h3>
+        <p id="successCopy">Your order is locked in.</p>
+        <button class="button button--ghost button--wide" id="successClose" type="button">RETURN TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

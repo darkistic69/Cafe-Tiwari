@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05080c" />
+  <title>OPS CONSOLE — NOVA // KITCHEN</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-body">
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Login -->
+  <section class="admin-login" id="loginView">
+    <div class="admin-login__panel">
+      <p class="kicker">// RESTRICTED ACCESS</p>
+      <h1>OPS CONSOLE</h1>
+      <p class="admin-login__hint">Enter the admin password set in <code>.env</code>.</p>
+      <form id="loginForm">
+        <label class="field">PASSWORD
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <button class="button button--primary button--wide" type="submit">UNLOCK <span aria-hidden="true">→</span></button>
+      </form>
+      <a class="admin-login__back" href="/">← BACK TO SITE</a>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <main class="admin-main" id="dashboardView" hidden>
+    <header class="admin-header">
+      <div>
+        <p class="kicker">// NOVA // KITCHEN</p>
+        <h1>OPS CONSOLE</h1>
+      </div>
+      <div class="admin-header__tools">
+        <span class="sync" id="syncState">● LIVE</span>
+        <a class="button button--ghost" href="/api/admin/orders.csv" download>EXPORT CSV</a>
+        <button class="button button--ghost" id="refreshButton" type="button">REFRESH</button>
+        <button class="button button--ghost" id="logoutButton" type="button">LOGOUT</button>
+      </div>
+    </header>
+
+    <section class="stat-grid" id="statGrid"></section>
+
+    <section class="orders-panel">
+      <div class="orders-panel__head">
+        <h2>ORDERS <span id="orderTotal">0</span></h2>
+        <div class="filters" role="group" aria-label="Filter orders">
+          <button type="button" class="filter is-active" data-filter="all">ALL</button>
+          <button type="button" class="filter" data-filter="paid">PAID</button>
+          <button type="button" class="filter" data-filter="awaiting_payment">AWAITING</button>
+          <button type="button" class="filter" data-filter="failed">FAILED</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>ORDER ID</th>
+              <th>PLACED</th>
+              <th>CUSTOMER</th>
+              <th>ITEMS</th>
+              <th>DELIVERY</th>
+              <th>AMOUNT</th>
+              <th>METHOD</th>
+              <th>STATUS</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <p class="empty-state" id="emptyState" hidden>// NO ORDERS YET</p>
+      </div>
+    </section>
+
+    <section class="detail-panel" id="detailPanel" hidden></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

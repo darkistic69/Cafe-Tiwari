@@ -1,0 +1,16 @@
+NOVA // KITCHEN — GitHub/deploy package
+
+This zip intentionally does NOT include:
+- .env (contains your real secrets and Gmail App Password)
+- data/ (runtime orders)
+- node_modules/ (installed with npm install)
+
+To deploy:
+1. Upload the files in this zip to a new GitHub repository.
+2. On your server: npm install
+3. Copy .env.example to .env and fill your real values.
+4. Start with: npm start
+5. Set DEMO_PAYMENTS=false only after Razorpay test keys and webhook are configured.
+6. Admin page is /admin. Change ADMIN_PASSWORD in .env before going public.
+
+Full setup instructions are in README.md.

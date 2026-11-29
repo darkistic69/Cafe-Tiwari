@@ -1,0 +1,20 @@
+{
+  "name": "nova-kitchen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal sci-fi restaurant site with card/UPI payments, orders dashboard and email alerts.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "nodemailer": "^10.6.1",
+    "razorpay": "^2.1.0"
+  }
+}
