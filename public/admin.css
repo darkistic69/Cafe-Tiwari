@@ -1,4 +1,5 @@
 .admin-body { min-height: 100vh; }
+[hidden] { display: none !important; }
 
 .admin-login {
   min-height: 100vh;

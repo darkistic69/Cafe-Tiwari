@@ -119,6 +119,8 @@ The session cookie is `HttpOnly`, `SameSite=Strict`, and becomes `Secure` automa
 
 | Path | Purpose |
 | --- | --- |
+| `api/index.js` | Vercel serverless entry point |
+| `vercel.json` | Vercel routing and static asset inclusion |
 | `server/index.js` | API, payment verification, webhook, admin auth |
 | `server/config.js` | Brand, menu, promo and environment config |
 | `server/pricing.js` | Server-side price and free-drink calculation |
@@ -134,7 +136,36 @@ Change the brand name, address and phone in `server/config.js` or override them 
 
 ---
 
-## 6. Production checklist
+## 6. Deploy on Vercel
+
+The project includes `vercel.json` and `api/index.js`, so it can be deployed directly from a GitHub repository.
+
+1. Push the repository to GitHub (do **not** commit `.env`, `data/` or `node_modules/`).
+2. In Vercel, click **Add New → Project** and import that GitHub repo.
+3. Vercel auto-detects the Node project. Set these environment variables in **Settings → Environment Variables**:
+   ```env
+   DEMO_PAYMENTS=true
+   ADMIN_PASSWORD=your-strong-password
+   SESSION_SECRET=a-long-random-string
+   OWNER_EMAIL=your-email@example.com
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_SECURE=false
+   SMTP_USER=your-email@gmail.com
+   SMTP_PASS=your-gmail-app-password
+   SMTP_FROM="NOVA // KITCHEN <your-email@gmail.com>"
+   BRAND_NAME=YOUR RESTAURANT NAME
+   BRAND_ADDRESS=YOUR ADDRESS
+   BRAND_PHONE=YOUR PHONE
+   ```
+   `PUBLIC_URL` is optional on Vercel; the site uses `VERCEL_URL` automatically.
+4. Click **Deploy**. Your site will be at `https://<project>.vercel.app` and admin at `/admin`.
+
+> **Vercel storage warning:** Vercel serverless functions cannot write to the project folder, so this build stores orders in `/tmp`. That works for preview/demo testing, but `/tmp` is temporary and orders can disappear when a function restarts. For a real restaurant with permanent orders, use a host with a persistent disk (Render/Railway/VPS), or add Vercel KV/Postgres for durable order storage before enabling live payments.
+
+---
+
+## 7. Production checklist
 
 - Run behind HTTPS (required for `Secure` cookies and safe payments).
 - Set `DEMO_PAYMENTS=false` and use live Razorpay keys only after test orders work.

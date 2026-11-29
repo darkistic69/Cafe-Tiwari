@@ -1,16 +1,28 @@
-NOVA // KITCHEN — GitHub/deploy package
+NOVA // KITCHEN — GitHub / Vercel deploy package
 
 This zip intentionally does NOT include:
 - .env (contains your real secrets and Gmail App Password)
 - data/ (runtime orders)
 - node_modules/ (installed with npm install)
 
-To deploy:
-1. Upload the files in this zip to a new GitHub repository.
-2. On your server: npm install
-3. Copy .env.example to .env and fill your real values.
-4. Start with: npm start
-5. Set DEMO_PAYMENTS=false only after Razorpay test keys and webhook are configured.
-6. Admin page is /admin. Change ADMIN_PASSWORD in .env before going public.
+Local run:
+1. npm install
+2. Copy .env.example to .env and fill your values.
+3. npm start
+4. Site: http://localhost:3000  Admin: http://localhost:3000/admin
+
+Vercel deploy:
+1. Upload all files in this zip to a GitHub repository.
+2. In Vercel: Add New -> Project -> import that GitHub repo.
+3. Add environment variables from .env.example in Vercel Settings -> Environment Variables.
+4. Deploy. Site will be at https://<project>.vercel.app and admin at /admin.
+
+IMPORTANT: vercel.json must be committed at the repo root. It tells Vercel to deploy the Node server (api/index.js) instead of only the static public folder. If /api/config returns 404, vercel.json is missing or the Root Directory is wrong.
+
+Vercel note:
+Orders are stored in /tmp because Vercel serverless functions have a read-only project folder. This is fine for demo/preview, but /tmp is temporary. For permanent real orders, use Render/Railway/VPS or add Vercel KV/Postgres before enabling live payments.
+
+Keep DEMO_PAYMENTS=true until Razorpay live keys and webhook are configured.
+Change ADMIN_PASSWORD and SESSION_SECRET before going public.
 
 Full setup instructions are in README.md.

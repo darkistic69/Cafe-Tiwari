@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 
@@ -399,8 +399,15 @@ app.use((error, req, res, next) => {
 });
 
 await initStore();
-app.listen(config.port, () => {
-  console.log(`\n${BRAND.name} running at ${config.publicUrl}`);
-  console.log(`Admin console: ${config.publicUrl}/admin`);
-  for (const warning of startupWarnings()) console.warn(`[setup] ${warning}`);
-});
+
+// Export the Express app so it can be used by Vercel's serverless handler.
+export { app };
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  app.listen(config.port, () => {
+    console.log(`\n${BRAND.name} running at ${config.publicUrl}`);
+    console.log(`Admin console: ${config.publicUrl}/admin`);
+    for (const warning of startupWarnings()) console.warn(`[setup] ${warning}`);
+  });
+}

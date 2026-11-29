@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 dotenv.config();
 
 const env = process.env;
+const vercelUrl = env.VERCEL_URL ? `https://${env.VERCEL_URL}` : '';
 const hasRazorpayKeys = Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
 const demoRequested = String(env.DEMO_PAYMENTS ?? '').toLowerCase() === 'true';
 
@@ -40,7 +41,7 @@ export const PROMO = { buy: 5, get: 1 };
 
 export const config = {
   port: Number(env.PORT || 3000),
-  publicUrl: env.PUBLIC_URL || `http://localhost:${env.PORT || 3000}`,
+  publicUrl: env.PUBLIC_URL || vercelUrl || `http://localhost:${env.PORT || 3000}`,
 
   payments: {
     mode: demoRequested || !hasRazorpayKeys ? 'demo' : 'razorpay',

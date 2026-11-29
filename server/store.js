@@ -3,7 +3,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dataDir = join(root, 'data');
+// Vercel serverless functions have a read-only project directory. Use /tmp there.
+// Orders in /tmp are temporary and disappear when the function restarts.
+const isServerless = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const dataDir = isServerless ? join(process.env.TMPDIR || '/tmp', 'nova-kitchen-data') : join(root, 'data');
 const ordersFile = join(dataDir, 'orders.json');
 const notificationLog = join(dataDir, 'notifications.log');
 
